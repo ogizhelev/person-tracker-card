@@ -440,6 +440,27 @@ class PersonTrackerCardEditor extends LitElement {
         border-radius: 4px;
       }
 
+
+      .position-button-group.buttons {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .position-button-group.buttons button {
+        padding: 6px 12px;
+        border: 1px solid var(--divider-color);
+        background: none;
+        cursor: pointer;
+        border-radius: 4px;
+        color: var(--primary-text-color);
+        transition: background-color 0.3s;
+      }
+
+      .position-button-group.buttons button.selected {
+        background-color: var(--primary-color);
+        color: white;
+      }
       @media (max-width: 600px) {
         .tabs {
           overflow-x: auto;
