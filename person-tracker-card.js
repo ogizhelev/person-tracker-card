@@ -9,6 +9,32 @@ const LitElement = Object.getPrototypeOf(
 const html = LitElement.prototype.html;
 const css = LitElement.prototype.css;
 
+// Translations
+const translations = {
+  en: {
+    day: 'day',
+    days: 'days',
+    hour: 'hour',
+    hours: 'hours',
+    minute: 'minute',
+    minutes: 'minutes',
+    now: 'Now',
+    ago: 'ago',
+    entity_not_found: 'Entity {entity} not found'
+  },
+  it: {
+    day: 'giorno',
+    days: 'giorni',
+    hour: 'ora',
+    hours: 'ore',
+    minute: 'minuto',
+    minutes: 'minuti',
+    now: 'Ora',
+    ago: 'fa',
+    entity_not_found: 'Entità {entity} non trovata'
+  }
+};
+
 class PersonTrackerCard extends LitElement {
   static get properties() {
     return {
@@ -31,6 +57,20 @@ class PersonTrackerCard extends LitElement {
     this._connectionType = 'unknown';
     this._distanceFromHome = 0;
     this._travelTime = 0;
+  }
+
+  // Get translated string
+  _t(key, replacements = {}) {
+    const lang = this.hass?.language || 'en';
+    const translationSet = translations[lang] || translations['en'];
+    let text = translationSet[key] || translations['en'][key] || key;
+    
+    // Replace placeholders
+    Object.keys(replacements).forEach(placeholder => {
+      text = text.replace(`{${placeholder}}`, replacements[placeholder]);
+    });
+    
+    return text;
   }
 
   // Visual editor support
@@ -255,13 +295,16 @@ class PersonTrackerCard extends LitElement {
     const diffDay = Math.floor(diffHour / 24);
 
     if (diffDay > 0) {
-      return `${diffDay} ${diffDay === 1 ? 'day' : 'days'} ago`;
+      const dayLabel = diffDay === 1 ? this._t('day') : this._t('days');
+      return `${diffDay} ${dayLabel} ${this._t('ago')}`;
     } else if (diffHour > 0) {
-      return `${diffHour} ${diffHour === 1 ? 'hour' : 'hours'} ago`;
+      const hourLabel = diffHour === 1 ? this._t('hour') : this._t('hours');
+      return `${diffHour} ${hourLabel} ${this._t('ago')}`;
     } else if (diffMin > 0) {
-      return `${diffMin} ${diffMin === 1 ? 'minute' : 'minutes'} ago`;
+      const minLabel = diffMin === 1 ? this._t('minute') : this._t('minutes');
+      return `${diffMin} ${minLabel} ${this._t('ago')}`;
     } else {
-      return 'Now';
+      return this._t('now');
     }
   }
 
@@ -295,7 +338,7 @@ class PersonTrackerCard extends LitElement {
         <ha-card>
           <div class="warning">
             <ha-icon icon="mdi:alert"></ha-icon>
-            <span>Entity ${this.config.entity} not found</span>
+            <span>${this._t('entity_not_found', { entity: this.config.entity })}</span>
           </div>
         </ha-card>
       `;
@@ -310,13 +353,13 @@ class PersonTrackerCard extends LitElement {
     const activityIcon = this._getActivityIcon();
     const connectionIcon = this._connectionType === 'Wi-Fi' ? 'mdi:wifi' : 'mdi:signal';
 
-    // Calcola aspect ratio
+    // Calculate aspect ratio
     const [widthRatio, heightRatio] = (this.config.aspect_ratio || '1/1')
       .split('/')
       .map(n => parseFloat(n));
     const paddingBottom = `${(heightRatio / widthRatio) * 100}%`;
 
-    // Posizioni elementi con fallback sicuro
+    // Element positions with safe fallback
     const batteryPos = this._getPositionStyles(this.config.battery_position) || {};
     const activityPos = this._getPositionStyles(this.config.activity_position) || {};
     const distancePos = this._getPositionStyles(this.config.distance_position) || {};
@@ -443,7 +486,7 @@ class PersonTrackerCard extends LitElement {
         display: flex;
         justify-content: center;
         align-items: center;
-        margin: 0 auto 16px auto; /* Aggiunge 16px sotto l'immagine */
+        margin: 0 auto 16px auto; /* Adds 16px below the image */
         max-width: 100%;
         max-height: 100%;
       }
@@ -452,14 +495,14 @@ class PersonTrackerCard extends LitElement {
       .entity-picture img {
         display: block;
         margin: auto;
-        width: 100%;       /* o una dimensione fissa, es. 100px */
-        height: 100%;      /* stessa misura per avere un cerchio */
+        width: 100%;       /* or a fixed size, e.g. 100px */
+        height: 100%;      /* same measure to have a circle */
         max-width: 100%;
-        border-radius: 50%;  /* rende l'immagine circolare */
+        border-radius: 50%;  /* makes the image circular */
         border: 3px solid var(--primary-color);
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
         background-color: white;
-        object-fit: cover;   /* fa il ritaglio proporzionale */
+        object-fit: cover;   /* makes proportional cropping */
       }
 
 
