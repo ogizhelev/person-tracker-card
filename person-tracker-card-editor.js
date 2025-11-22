@@ -168,7 +168,7 @@ class PersonTrackerCardEditor extends LitElement {
 
   // Get translated string
   _t(key, replacements = {}) {
-    const lang = this.hass?.language || this.hass?.locale?.language || 'en';
+    const lang = this.hass?.language || 'en';
     const translationSet = editorTranslations[lang] || editorTranslations['en'];
     let text = translationSet[key] || editorTranslations['en'][key] || key;
     
@@ -577,7 +577,7 @@ class PersonTrackerCardEditor extends LitElement {
       <div class="section-title">${this._t('section_automatic_sensors')}</div>
       <p class="info-text">
         ${this._t('text_sensors_auto_detect')}
-        ${this._t('text_sensor_pattern').replace('{name}', entityBase)}
+        ${this._t('text_sensor_pattern', { name: entityBase })}
       </p>
 
       <!-- Battery -->

@@ -61,7 +61,7 @@ class PersonTrackerCard extends LitElement {
 
   // Get translated string
   _t(key, replacements = {}) {
-    const lang = this.hass?.language || this.hass?.locale?.language || 'en';
+    const lang = this.hass?.language || 'en';
     const translationSet = translations[lang] || translations['en'];
     let text = translationSet[key] || translations['en'][key] || key;
     
