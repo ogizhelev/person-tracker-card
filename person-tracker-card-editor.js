@@ -7,6 +7,150 @@ const LitElement = Object.getPrototypeOf(
 const html = LitElement.prototype.html;
 const css = LitElement.prototype.css;
 
+// Editor translations
+const editorTranslations = {
+  en: {
+    // Tabs
+    tab_base: 'Base',
+    tab_sensors: 'Sensors',
+    tab_states: 'States',
+    tab_style: 'Style',
+    
+    // Base tab
+    section_base_config: 'Base Configuration',
+    label_person_entity: 'Person Entity (required)',
+    label_custom_name: 'Custom name (optional)',
+    label_custom_image_url: 'Custom image URL',
+    helper_custom_image: 'Ex: /local/photos/mario.jpg',
+    label_aspect_ratio: 'Aspect ratio',
+    helper_aspect_ratio: 'Format: width/height (ex: 1/0.7)',
+    
+    // Display options
+    section_display_options: 'Display Options',
+    label_show_picture: 'Show person picture',
+    label_show_name: 'Show name',
+    label_show_last_updated: 'Show last updated',
+    
+    // Sensors tab
+    section_automatic_sensors: 'Automatic Sensors',
+    text_sensors_auto_detect: 'Sensors are automatically detected based on the selected person entity.',
+    text_sensor_pattern: 'Standard pattern: sensor.phone_{name}_*',
+    sensor_battery: 'Battery',
+    sensor_activity: 'Activity',
+    sensor_connection: 'Connection',
+    sensor_distance: 'Distance from Home',
+    sensor_travel_time: 'Travel Time',
+    label_battery_sensor: 'Battery sensor',
+    label_activity_sensor: 'Activity sensor',
+    label_connection_sensor: 'Connection sensor',
+    label_distance_sensor: 'Distance sensor',
+    label_travel_sensor: 'Travel time sensor',
+    label_position: '{element} position',
+    
+    // States tab
+    section_custom_states: 'Custom States',
+    text_configure_states: 'Configure how different person states are displayed',
+    label_state_value: 'State value (ex: home, not_home)',
+    label_display_name: 'Display name',
+    label_custom_image: 'Custom image (optional)',
+    label_name_color: 'Name color',
+    button_add_state: 'Add State',
+    preview_default_states: 'Default States',
+    button_add_default_states: 'Add Default States',
+    
+    // Style tab
+    section_style_customization: 'Card Style Customization',
+    label_name_font: 'Name font',
+    label_state_font: 'State font',
+    label_card_background: 'Card background',
+    helper_card_background: 'Ex: rgba(255,255,255,0.05) or #1a1a2e',
+    label_border_radius: 'Border radius',
+    label_image_size: 'Image size (%)',
+    
+    // Position labels
+    position_top_left: 'Top Left',
+    position_top_right: 'Top Right',
+    position_bottom_left: 'Bottom Left',
+    position_bottom_right: 'Bottom Right',
+    
+    // Default state names
+    state_home: '🏡 Home',
+    state_not_home: '🏃‍♂️ Away from Home',
+    state_office: '🏢 Office',
+    state_unknown: '❓ Unknown'
+  },
+  it: {
+    // Tabs
+    tab_base: 'Base',
+    tab_sensors: 'Sensori',
+    tab_states: 'Stati',
+    tab_style: 'Stile',
+    
+    // Base tab
+    section_base_config: 'Configurazione Base',
+    label_person_entity: 'Entità Persona (obbligatoria)',
+    label_custom_name: 'Nome personalizzato (facoltativo)',
+    label_custom_image_url: 'URL immagine personalizzata',
+    helper_custom_image: 'Es: /local/photos/mario.jpg',
+    label_aspect_ratio: 'Rapporto dimensioni',
+    helper_aspect_ratio: 'Formato: larghezza/altezza (es: 1/0.7)',
+    
+    // Display options
+    section_display_options: 'Opzioni Visualizzazione',
+    label_show_picture: 'Mostra foto persona',
+    label_show_name: 'Mostra nome',
+    label_show_last_updated: 'Mostra ultimo aggiornamento',
+    
+    // Sensors tab
+    section_automatic_sensors: 'Sensori Automatici',
+    text_sensors_auto_detect: 'I sensori vengono rilevati automaticamente in base all\'entità persona selezionata.',
+    text_sensor_pattern: 'Schema standard: sensor.phone_{name}_*',
+    sensor_battery: 'Batteria',
+    sensor_activity: 'Attività',
+    sensor_connection: 'Connessione',
+    sensor_distance: 'Distanza da Casa',
+    sensor_travel_time: 'Tempo di Viaggio',
+    label_battery_sensor: 'Sensore batteria',
+    label_activity_sensor: 'Sensore attività',
+    label_connection_sensor: 'Sensore connessione',
+    label_distance_sensor: 'Sensore distanza',
+    label_travel_sensor: 'Sensore tempo di viaggio',
+    label_position: 'Posizione {element}',
+    
+    // States tab
+    section_custom_states: 'Stati Personalizzati',
+    text_configure_states: 'Configura come vengono visualizzati i diversi stati della persona',
+    label_state_value: 'Valore stato (es: home, not_home)',
+    label_display_name: 'Nome visualizzato',
+    label_custom_image: 'Immagine personalizzata (facoltativo)',
+    label_name_color: 'Colore nome',
+    button_add_state: 'Aggiungi Stato',
+    preview_default_states: 'Stati Predefiniti',
+    button_add_default_states: 'Aggiungi Stati Predefiniti',
+    
+    // Style tab
+    section_style_customization: 'Personalizzazione Stile Card',
+    label_name_font: 'Font nome',
+    label_state_font: 'Font stato',
+    label_card_background: 'Sfondo card',
+    helper_card_background: 'Es: rgba(255,255,255,0.05) o #1a1a2e',
+    label_border_radius: 'Raggio bordo',
+    label_image_size: 'Dimensione immagine (%)',
+    
+    // Position labels
+    position_top_left: 'In Alto a Sinistra',
+    position_top_right: 'In Alto a Destra',
+    position_bottom_left: 'In Basso a Sinistra',
+    position_bottom_right: 'In Basso a Destra',
+    
+    // Default state names
+    state_home: '🏡 A Casa',
+    state_not_home: '🏃‍♂️ Fuori Casa',
+    state_office: '🏢 Ufficio',
+    state_unknown: '❓ Sconosciuto'
+  }
+};
+
 class PersonTrackerCardEditor extends LitElement {
   static get properties() {
     return {
@@ -20,6 +164,20 @@ class PersonTrackerCardEditor extends LitElement {
   constructor() {
     super();
     this._selectedTab = 'base';
+  }
+
+  // Get translated string
+  _t(key, replacements = {}) {
+    const lang = this.hass?.language || this.hass?.locale?.language || 'en';
+    const translationSet = editorTranslations[lang] || editorTranslations['en'];
+    let text = translationSet[key] || editorTranslations['en'][key] || key;
+    
+    // Replace placeholders
+    Object.keys(replacements).forEach(placeholder => {
+      text = text.replace(`{${placeholder}}`, replacements[placeholder]);
+    });
+    
+    return text;
   }
 
   setConfig(config) {
@@ -307,25 +465,25 @@ class PersonTrackerCardEditor extends LitElement {
             class="tab ${this._selectedTab === 'base' ? 'active' : ''}"
             @click="${() => this._selectedTab = 'base'}">
             <ha-icon icon="mdi:card-account-details"></ha-icon>
-            Base
+            ${this._t('tab_base')}
           </button>
           <button
             class="tab ${this._selectedTab === 'sensors' ? 'active' : ''}"
             @click="${() => this._selectedTab = 'sensors'}">
             <ha-icon icon="mdi:leak"></ha-icon>
-            Sensors
+            ${this._t('tab_sensors')}
           </button>
           <button
             class="tab ${this._selectedTab === 'states' ? 'active' : ''}"
             @click="${() => this._selectedTab = 'states'}">
             <ha-icon icon="mdi:palette"></ha-icon>
-            States
+            ${this._t('tab_states')}
           </button>
           <button
             class="tab ${this._selectedTab === 'style' ? 'active' : ''}"
             @click="${() => this._selectedTab = 'style'}">
             <ha-icon icon="mdi:brush"></ha-icon>
-            Style
+            ${this._t('tab_style')}
           </button>
         </div>
 
@@ -346,43 +504,43 @@ class PersonTrackerCardEditor extends LitElement {
 
     return html`
       <div class="section">
-        <div class="section-title">Base Configuration</div>
+        <div class="section-title">${this._t('section_base_config')}</div>
 
         <ha-entity-picker
           .hass=${this.hass}
           .value=${entityValue}
-          .label=${'Person Entity (required)'}
+          .label=${this._t('label_person_entity')}
           .includeDomains=${['person']}
           .required=${true}
           @value-changed=${(e) => this._valueChanged(e, 'entity')}>
         </ha-entity-picker>
 
         <ha-textfield
-          label="Custom name (optional)"
+          label="${this._t('label_custom_name')}"
           .value=${this._config.name || ''}
           @input=${(e) => this._valueChanged(e, 'name')}>
         </ha-textfield>
 
         <ha-textfield
-          label="Custom image URL"
+          label="${this._t('label_custom_image_url')}"
           .value=${this._config.entity_picture || ''}
           @input=${(e) => this._valueChanged(e, 'entity_picture')}
-          helper-text="Ex: /local/photos/mario.jpg">
+          helper-text="${this._t('helper_custom_image')}">
         </ha-textfield>
 
         <ha-textfield
-          label="Aspect ratio"
+          label="${this._t('label_aspect_ratio')}"
           .value=${this._config.aspect_ratio || '1/0.7'}
           @input=${(e) => this._valueChanged(e, 'aspect_ratio')}
-          helper-text="Format: width/height (ex: 1/0.7)">
+          helper-text="${this._t('helper_aspect_ratio')}">
         </ha-textfield>
       </div>
 
       <div class="section">
-        <div class="section-title">Display Options</div>
+        <div class="section-title">${this._t('section_display_options')}</div>
 
         <div class="config-row">
-          <span class="config-label">Show person picture</span>
+          <span class="config-label">${this._t('label_show_picture')}</span>
           <ha-switch
             .checked=${this._config.show_entity_picture !== false}
             @change=${(e) => this._valueChanged(e, 'show_entity_picture')}>
@@ -390,7 +548,7 @@ class PersonTrackerCardEditor extends LitElement {
         </div>
 
         <div class="config-row">
-          <span class="config-label">Show name</span>
+          <span class="config-label">${this._t('label_show_name')}</span>
           <ha-switch
             .checked=${this._config.show_name !== false}
             @change=${(e) => this._valueChanged(e, 'show_name')}>
@@ -398,7 +556,7 @@ class PersonTrackerCardEditor extends LitElement {
         </div>
 
         <div class="config-row">
-          <span class="config-label">Show last updated</span>
+          <span class="config-label">${this._t('label_show_last_updated')}</span>
           <ha-switch
             .checked=${this._config.show_last_changed !== false}
             @change=${(e) => this._valueChanged(e, 'show_last_changed')}>
@@ -416,17 +574,17 @@ class PersonTrackerCardEditor extends LitElement {
 
   return html`
     <div class="section">
-      <div class="section-title">Automatic Sensors</div>
+      <div class="section-title">${this._t('section_automatic_sensors')}</div>
       <p class="info-text">
-        Sensors are automatically detected based on the selected person entity.
-        Standard pattern: sensor.phone_${entityBase}_*
+        ${this._t('text_sensors_auto_detect')}
+        ${this._t('text_sensor_pattern').replace('{name}', entityBase)}
       </p>
 
       <!-- Battery -->
       <div class="sensor-group">
         <div class="sensor-header">
           <ha-icon icon="mdi:battery" class="sensor-icon"></ha-icon>
-          <span class="sensor-title">Battery</span>
+          <span class="sensor-title">${this._t('sensor_battery')}</span>
           <ha-switch
             .checked=${this._config.show_battery !== false}
             @change=${(e) => this._valueChanged(e, 'show_battery')}>
@@ -437,12 +595,12 @@ class PersonTrackerCardEditor extends LitElement {
           <ha-entity-picker
             .hass=${this.hass}
             .value=${this._config.battery_sensor || `sensor.phone_${entityBase}_battery_level`}
-            .label=${'Battery sensor'}
+            .label=${this._t('label_battery_sensor')}
             .includeDomains=${['sensor']}
             @value-changed=${(e) => this._valueChanged(e, 'battery_sensor')}>
           </ha-entity-picker>
 
-          ${this._renderPositionButtons('battery_position', 'Battery position')}
+          ${this._renderPositionButtons('battery_position', this._t('label_position', { element: this._t('sensor_battery') }))}
         ` : ''}
       </div>
 
@@ -450,7 +608,7 @@ class PersonTrackerCardEditor extends LitElement {
       <div class="sensor-group">
         <div class="sensor-header">
           <ha-icon icon="mdi:walk" class="sensor-icon"></ha-icon>
-          <span class="sensor-title">Activity</span>
+          <span class="sensor-title">${this._t('sensor_activity')}</span>
           <ha-switch
             .checked=${this._config.show_activity !== false}
             @change=${(e) => this._valueChanged(e, 'show_activity')}>
@@ -461,12 +619,12 @@ class PersonTrackerCardEditor extends LitElement {
           <ha-entity-picker
             .hass=${this.hass}
             .value=${this._config.activity_sensor || `sensor.phone_${entityBase}_activity`}
-            .label=${'Activity sensor'}
+            .label=${this._t('label_activity_sensor')}
             .includeDomains=${['sensor']}
             @value-changed=${(e) => this._valueChanged(e, 'activity_sensor')}>
           </ha-entity-picker>
 
-          ${this._renderPositionButtons('activity_position', 'Activity position')}
+          ${this._renderPositionButtons('activity_position', this._t('label_position', { element: this._t('sensor_activity') }))}
         ` : ''}
       </div>
 
@@ -474,7 +632,7 @@ class PersonTrackerCardEditor extends LitElement {
       <div class="sensor-group">
         <div class="sensor-header">
           <ha-icon icon="mdi:wifi" class="sensor-icon"></ha-icon>
-          <span class="sensor-title">Connection</span>
+          <span class="sensor-title">${this._t('sensor_connection')}</span>
           <ha-switch
             .checked=${this._config.show_connection !== false}
             @change=${(e) => this._valueChanged(e, 'show_connection')}>
@@ -485,12 +643,12 @@ class PersonTrackerCardEditor extends LitElement {
           <ha-entity-picker
             .hass=${this.hass}
             .value=${this._config.connection_sensor || `sensor.phone_${entityBase}_connection_type`}
-            .label=${'Connection sensor'}
+            .label=${this._t('label_connection_sensor')}
             .includeDomains=${['sensor']}
             @value-changed=${(e) => this._valueChanged(e, 'connection_sensor')}>
           </ha-entity-picker>
 
-          ${this._renderPositionButtons('connection_position', 'Connection position')}
+          ${this._renderPositionButtons('connection_position', this._t('label_position', { element: this._t('sensor_connection') }))}
         ` : ''}
       </div>
 
@@ -498,7 +656,7 @@ class PersonTrackerCardEditor extends LitElement {
       <div class="sensor-group">
         <div class="sensor-header">
           <ha-icon icon="mdi:home-map-marker" class="sensor-icon"></ha-icon>
-          <span class="sensor-title">Distance from Home</span>
+          <span class="sensor-title">${this._t('sensor_distance')}</span>
           <ha-switch
             .checked=${this._config.show_distance !== false}
             @change=${(e) => this._valueChanged(e, 'show_distance')}>
@@ -509,12 +667,12 @@ class PersonTrackerCardEditor extends LitElement {
           <ha-entity-picker
             .hass=${this.hass}
             .value=${this._config.distance_sensor || `sensor.waze_${entityBase}`}
-            .label=${'Distance sensor'}
+            .label=${this._t('label_distance_sensor')}
             .includeDomains=${['sensor']}
             @value-changed=${(e) => this._valueChanged(e, 'distance_sensor')}>
           </ha-entity-picker>
 
-          ${this._renderPositionButtons('distance_position', 'Distance position')}
+          ${this._renderPositionButtons('distance_position', this._t('label_position', { element: this._t('sensor_distance') }))}
         ` : ''}
       </div>
 
@@ -522,7 +680,7 @@ class PersonTrackerCardEditor extends LitElement {
       <div class="sensor-group">
         <div class="sensor-header">
           <ha-icon icon="mdi:car-clock" class="sensor-icon"></ha-icon>
-          <span class="sensor-title">Travel Time</span>
+          <span class="sensor-title">${this._t('sensor_travel_time')}</span>
           <ha-switch
             .checked=${this._config.show_travel_time !== false}
             @change=${(e) => this._valueChanged(e, 'show_travel_time')}>
@@ -533,12 +691,12 @@ class PersonTrackerCardEditor extends LitElement {
           <ha-entity-picker
             .hass=${this.hass}
             .value=${this._config.travel_sensor || `sensor.home_work_${entityBase}`}
-            .label=${'Travel time sensor'}
+            .label=${this._t('label_travel_sensor')}
             .includeDomains=${['sensor']}
             @value-changed=${(e) => this._valueChanged(e, 'travel_sensor')}>
           </ha-entity-picker>
 
-          ${this._renderPositionButtons('travel_position', 'Travel time position')}
+          ${this._renderPositionButtons('travel_position', this._t('label_position', { element: this._t('sensor_travel_time') }))}
         ` : ''}
       </div>
     </div>
@@ -552,9 +710,9 @@ class PersonTrackerCardEditor extends LitElement {
 
     return html`
       <div class="section">
-        <div class="section-title">Custom States</div>
+        <div class="section-title">${this._t('section_custom_states')}</div>
         <p class="info-text">
-          Configure how different person states are displayed
+          ${this._t('text_configure_states')}
         </p>
 
         ${states.map((state, index) => html`
@@ -569,25 +727,25 @@ class PersonTrackerCardEditor extends LitElement {
             </div>
 
             <ha-textfield
-              label="State value (ex: home, not_home)"
+              label="${this._t('label_state_value')}"
               .value=${state.value || ''}
               @input=${(e) => this._updateState(index, 'value', e.target.value)}>
             </ha-textfield>
 
             <ha-textfield
-              label="Display name"
+              label="${this._t('label_display_name')}"
               .value=${state.name || ''}
               @input=${(e) => this._updateState(index, 'name', e.target.value)}>
             </ha-textfield>
 
             <ha-textfield
-              label="Custom image (optional)"
+              label="${this._t('label_custom_image')}"
               .value=${state.entity_picture || ''}
               @input=${(e) => this._updateState(index, 'entity_picture', e.target.value)}>
             </ha-textfield>
 
             <div class="config-row">
-              <span class="config-label">Name color</span>
+              <span class="config-label">${this._t('label_name_color')}</span>
               <div class="color-picker">
                 <div class="color-preview"
                      style="background-color: ${state.styles?.name?.color || '#7DDA9F'}">
@@ -610,16 +768,16 @@ class PersonTrackerCardEditor extends LitElement {
           icon="mdi:plus"
           class="add-button"
           @click=${this._addState}>
-          Add State
+          ${this._t('button_add_state')}
         </mwc-button>
       </div>
 
       <div class="preview-box">
-        <div class="preview-title">Default States</div>
+        <div class="preview-title">${this._t('preview_default_states')}</div>
         <mwc-button
           @click=${this._addDefaultStates}
           icon="mdi:magic">
-          Add Default States
+          ${this._t('button_add_default_states')}
         </mwc-button>
       </div>
     `;
@@ -628,37 +786,37 @@ class PersonTrackerCardEditor extends LitElement {
   _renderStyleTab() {
     return html`
       <div class="section">
-        <div class="section-title">Card Style Customization</div>
+        <div class="section-title">${this._t('section_style_customization')}</div>
 
         <div class="two-column">
           <ha-textfield
-            label="Name font"
+            label="${this._t('label_name_font')}"
             .value=${this._config.name_font_size || '20px'}
             @input=${(e) => this._valueChanged(e, 'name_font_size')}>
           </ha-textfield>
 
           <ha-textfield
-            label="State font"
+            label="${this._t('label_state_font')}"
             .value=${this._config.state_font_size || '14px'}
             @input=${(e) => this._valueChanged(e, 'state_font_size')}>
           </ha-textfield>
         </div>
 
         <ha-textfield
-          label="Card background"
+          label="${this._t('label_card_background')}"
           .value=${this._config.card_background || 'rgba(255,255,255,0.05)'}
           @input=${(e) => this._valueChanged(e, 'card_background')}
-          helper-text="Ex: rgba(255,255,255,0.05) or #1a1a2e">
+          helper-text="${this._t('helper_card_background')}">
         </ha-textfield>
 
         <ha-textfield
-          label="Border radius"
+          label="${this._t('label_border_radius')}"
           .value=${this._config.card_border_radius || '15px'}
           @input=${(e) => this._valueChanged(e, 'card_border_radius')}>
         </ha-textfield>
 
         <ha-textfield
-          label="Image size (%)"
+          label="${this._t('label_image_size')}"
           type="number"
           min="10"
           max="100"
@@ -673,10 +831,10 @@ class PersonTrackerCardEditor extends LitElement {
 
   _renderPositionButtons(configKey, label) {
     const options = [
-      { value: 'top-left', label: 'Top Left' },
-      { value: 'top-right', label: 'Top Right' },
-      { value: 'bottom-left', label: 'Bottom Left' },
-      { value: 'bottom-right', label: 'Bottom Right' }
+      { value: 'top-left', label: this._t('position_top_left') },
+      { value: 'top-right', label: this._t('position_top_right') },
+      { value: 'bottom-left', label: this._t('position_bottom_left') },
+      { value: 'bottom-right', label: this._t('position_bottom_right') }
     ];
     const selected = this._config[configKey] || options[0].value;
 
@@ -836,22 +994,22 @@ class PersonTrackerCardEditor extends LitElement {
     const defaultStates = [
       {
         value: 'home',
-        name: '🏡 Home',
+        name: this._t('state_home'),
         styles: { name: { color: '#7DDA9F' } }
       },
       {
         value: 'not_home',
-        name: '🏃‍♂️ Away from Home',
+        name: this._t('state_not_home'),
         styles: { name: { color: '#93ADCB' } }
       },
       {
         value: 'Office',
-        name: '🏢 Office',
+        name: this._t('state_office'),
         styles: { name: { color: '#FFD700' } }
       },
       {
         value: 'unknown',
-        name: '❓ Unknown',
+        name: this._t('state_unknown'),
         styles: { name: { color: '#808080' } }
       }
     ];
