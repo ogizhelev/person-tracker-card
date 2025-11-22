@@ -13,6 +13,7 @@ Advanced card for Home Assistant that shows detailed information about people wi
 - 🖼️ Transparent PNG/GIF support
 - 🎯 Complete visual editor
 - 📐 Fully customizable layout
+- 🌍 Multi-language support (English & Italian)
 
 ### 📦 Installation
 

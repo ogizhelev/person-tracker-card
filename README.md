@@ -18,6 +18,7 @@ Advanced card for Home Assistant that shows detailed information about people wi
 - 🎯 **Complete Visual Editor** - Easy configuration through graphical interface
 - 📐 **Flexible Layout** - Freely position each element on the card
 - 🎨 **Highly Customizable** - Fonts, colors, sizes, spacing fully configurable
+- 🌍 **Multi-Language Support** - Available in English and Italian, with automatic language detection
 
 ## 📸 Screenshots
 
@@ -279,6 +280,24 @@ For distance from home, install the Waze Travel Time integration:
    - Origin: Your home zone
    - Destination: `person.name`
    - Name: `waze_name`
+
+## 🌍 Multi-Language Support
+
+The card automatically detects your Home Assistant language and displays the interface accordingly.
+
+### Supported Languages
+
+- **English (en)** - Default language
+- **Italian (it)** - Lingua italiana
+
+The card will automatically use the language set in your Home Assistant user profile. If your language is not yet supported, the card will default to English.
+
+### Translated Elements
+
+- Time ago indicators (e.g., "2 hours ago" / "2 ore fa")
+- Editor interface labels and buttons
+- Default state names
+- Error messages
 
 ## 🎭 Configuration Examples
 
